@@ -1,0 +1,286 @@
+{
+  "name": "Implementasi Ai ntuk sdm",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "19gKfhV0R7872YglRZYmn0BbujcFCVzFoJhjYHkhZedU",
+          "mode": "list",
+          "cachedResultName": "Onboarding Karyawan (Jawaban)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19gKfhV0R7872YglRZYmn0BbujcFCVzFoJhjYHkhZedU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2004818561,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19gKfhV0R7872YglRZYmn0BbujcFCVzFoJhjYHkhZedU/edit#gid=2004818561"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "68e90d6d-0594-4594-8c38-00643d8b4777",
+      "name": "Sheet Onboarding Karyawan",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "60NG1uPZ9p0UFOdF",
+          "name": "Google Sheets Trigger account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e119bf01-7e99-4dd7-9e19-0293f21009b1",
+              "name": "first_name",
+              "value": "={{ $json['First Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "4453313c-667e-47cf-87ef-e2335e3b0eb5",
+              "name": "Last Name",
+              "value": "={{ $('Sheet Onboarding Karyawan').item.json['Last Name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "2aee570c-614b-4bc2-91d9-7b090a63592a",
+              "name": "email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "dca72602-aee1-4174-8221-69f3c9234d38",
+              "name": "start_date",
+              "value": "={{ DateTime.fromMillis(($json[\"Start Date\"] - 25569) * 86400 * 1000).toFormat('dd-MM-yyyy') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a27f867b-3da3-467a-a379-f5fa3d0e54ca",
+      "name": "Data Normalization"
+    },
+    {
+      "parameters": {
+        "listId": "6a0a042b52514e7118123610",
+        "name": "Cheklist Onboarding ",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.trello",
+      "typeVersion": 1,
+      "position": [
+        416,
+        -16
+      ],
+      "id": "f0325274-f1ed-4ca8-8d4f-339a16d48be4",
+      "name": "Membuat Kartu",
+      "executeOnce": true,
+      "credentials": {
+        "trelloApi": {
+          "id": "WgaW17GTKaMb060n",
+          "name": "Trello account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "19gKfhV0R7872YglRZYmn0BbujcFCVzFoJhjYHkhZedU",
+          "mode": "list",
+          "cachedResultName": "Onboarding Karyawan (Jawaban)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19gKfhV0R7872YglRZYmn0BbujcFCVzFoJhjYHkhZedU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1175323911,
+          "mode": "list",
+          "cachedResultName": "Cheklist",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19gKfhV0R7872YglRZYmn0BbujcFCVzFoJhjYHkhZedU/edit#gid=1175323911"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        0
+      ],
+      "id": "38cd165e-db28-463a-9bb8-b3af3fa83615",
+      "name": "Checklist",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "txm4ifP9nXtgA9ig",
+          "name": "Google Sheets account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "checklist",
+        "operation": "create",
+        "cardId": {
+          "__rl": true,
+          "value": "=6a0a0cd74563ea6a04062024",
+          "mode": "id"
+        },
+        "name": "={{ $json['Cheklist Onboarding Karyawan'] }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.trello",
+      "typeVersion": 1,
+      "position": [
+        832,
+        0
+      ],
+      "id": "4168f09b-df9c-483f-8fe1-a6fb275e70fb",
+      "name": "Create a checklist",
+      "executeOnce": true,
+      "credentials": {
+        "trelloApi": {
+          "id": "S99lBdyUtt08urcA",
+          "name": "Trello account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    checklist: $('Checklist').all().map(item => item.json),\n    sheet: $('Sheet Onboarding Karyawan').first().json\n  }\n}]"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "f8dbe249-fad7-48db-866a-a9143a32e284",
+      "name": "Gabung jadi 1"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.sheet.Email }}",
+        "subject": "=Selamat Datang di Perusahaan, {{ $('Sheet Onboarding Karyawan').item.json['Full Name'] }}",
+        "message": "=Hi {{ $json.sheet['First Name'] }} {{ $json.sheet['Last Name'] }},<br><br>\n\nSelamat datang di Perusahaan! Kami sangat senang Anda bergabung sebagai {{ $json.sheet['Posisi'] }} mulai {{ new Date(( $json.sheet['Start Date'] - 25569) * 86400 * 1000).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'}) }}. Berikut daftar tugas onboarding Anda:<br><br>\n\n{{ $('Checklist').item.json['Cheklist Onboarding Karyawan'] }}<ul>\n\n</ul><br>\n\nJika ada pertanyaan, reply email ini. Salam, Tim HR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "451a8415-7988-45e6-99ce-5bf3bf2478fa",
+      "name": "Send a message",
+      "webhookId": "854c28fe-4712-4a7a-b09f-9777224dbe14",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2rtEVBOLP6VLUvq3",
+          "name": "Gmail account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Sheet Onboarding Karyawan": {
+      "main": [
+        [
+          {
+            "node": "Data Normalization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Normalization": {
+      "main": [
+        [
+          {
+            "node": "Membuat Kartu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Membuat Kartu": {
+      "main": [
+        [
+          {
+            "node": "Checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checklist": {
+      "main": [
+        [
+          {
+            "node": "Create a checklist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a checklist": {
+      "main": [
+        [
+          {
+            "node": "Gabung jadi 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gabung jadi 1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fc5a9425-57c9-4b2e-ac52-dafdaee615d6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e7b1eb1c32f8e86ccdcde7b85743d0b7c0d7417afdddab44a8f25b0600a7346a"
+  },
+  "id": "7jioBlTxHbGbBmNo",
+  "tags": []
+}
